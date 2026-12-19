@@ -11,6 +11,10 @@ function formatMarkValue(value) {
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/\.?0+$/, '');
 }
 
+function stripDifficultyTag(text) {
+  return String(text ?? '').replace(/\s*\[(easy|medium|hard)\]\s*/gi, ' ').trim();
+}
+
 function exitFullscreen() {
   if (document.exitFullscreen && document.fullscreenElement) {
     document.exitFullscreen().catch(() => {});
@@ -101,8 +105,8 @@ export default function LiveTest() {
           method: 'POST',
           body: { answers: answersList },
         });
-        addToast('Test submitted and scored!', 'success');
-        navigate('/result', { state: { result: data.result } });
+        addToast('Test submitted!', 'success');
+        navigate('/result');
       } catch (err) {
         submittedRef.current = false;
         addToast(err.message, 'error');
@@ -198,7 +202,7 @@ export default function LiveTest() {
             </span>
           </div>
 
-          <h3 className="question-text">{q.questionText}</h3>
+          <h3 className="question-text">{stripDifficultyTag(q.questionText)}</h3>
 
           <div className="options-list">
             {['A', 'B', 'C', 'D'].map((key) => {
