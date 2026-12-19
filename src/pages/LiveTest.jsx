@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const TEST_TOTAL_MARKS = 100;
-const TEST_DURATION_MINUTES = 60;
+const TEST_DURATION_MINUTES = 90;
 const TIMER_PREFIX = 'aptitude_timer_end_';
 
 function formatMarkValue(value) {
@@ -117,7 +117,7 @@ export default function LiveTest() {
     [api, attempt, questions.length, addToast, navigate]
   );
 
-  // Live 60-minute countdown timer (persisted per attemptId)
+  // Live 90-minute countdown timer (persisted per attemptId)
   useEffect(() => {
     if (!attempt?.attemptId) return;
     const storageKey = `${TIMER_PREFIX}${attempt.attemptId}`;
@@ -177,7 +177,7 @@ export default function LiveTest() {
     <section className="view test-fullscreen-view">
       <div className="test-header card">
         <div>
-          <span className="muted">Aptitude Assessment · 100 Marks · 60 Minutes</span>
+          <span className="muted">Aptitude Assessment · 100 Marks · 90 Minutes</span>
           <h2>
             Question {currentIndex + 1} of {questions.length}
           </h2>

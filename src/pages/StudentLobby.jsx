@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const TEST_TOTAL_MARKS = 100;
-const TEST_DURATION_MINUTES = 60;
+const TEST_DURATION_MINUTES = 90;
 
 export default function StudentLobby() {
   const { api, user, addToast } = useAuth();
