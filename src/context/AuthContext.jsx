@@ -9,10 +9,21 @@ const STORAGE_KEYS = {
 
 const AuthContext = createContext(null);
 
+const DEFAULT_API_BASE =
+  import.meta.env.VITE_API_URL || 'https://aptitude-test-platform-backend-4.onrender.com';
+
+function getInitialApiBase() {
+  const saved = localStorage.getItem(STORAGE_KEYS.apiBase);
+  const isLocalHost =
+    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (saved && (isLocalHost || !saved.includes('localhost'))) {
+    return saved;
+  }
+  return DEFAULT_API_BASE;
+}
+
 export function AuthProvider({ children }) {
-  const [apiBase, setApiBaseState] = useState(
-    () => localStorage.getItem(STORAGE_KEYS.apiBase) || 'http://localhost:8000'
-  );
+  const [apiBase, setApiBaseState] = useState(getInitialApiBase);
   const [token, setToken] = useState(() => localStorage.getItem(STORAGE_KEYS.token) || '');
   const [user, setUser] = useState(() => {
     try {
